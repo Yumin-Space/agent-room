@@ -1,4 +1,4 @@
-# agent-hub-node configuration. Copy to node.toml and edit.
+# agent-room-node configuration. Copy to node.toml and edit.
 # Limits set here (agents, folders, permission mode) cannot be widened by the hub.
 
 # Hub address on your LAN

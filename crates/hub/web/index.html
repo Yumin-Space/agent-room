@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>agent-hub</title>
+<title>agent-room</title>
 <style>
   :root {
     --bg: #f5f6f8; --panel: #ffffff; --text: #1d2129; --muted: #6b7280;
@@ -208,7 +208,7 @@ function send(obj) { if (ws && ws.readyState === 1) { ws.send(JSON.stringify(obj
 function renderMembers() {
   const box = $("memberList");
   box.textContent = "";
-  if (!members.length) { box.appendChild(el("p", "empty-members", "还没有设备上线。在设备上运行 agent-hub-node 后会出现在这里。")); return; }
+  if (!members.length) { box.appendChild(el("p", "empty-members", "还没有设备上线。在设备上运行 agent-room-node 后会出现在这里。")); return; }
   for (const m of members) {
     const b = el("button", "member" + (sticky.includes(m.name) ? " selected" : ""));
     const state = !m.online ? "offline" : m.busy ? "busy" : "online";
@@ -337,7 +337,7 @@ function rerenderEvents() { for (const { msg } of msgs.values()) if (msg.role ==
 // ---------- connection ----------
 let retry = 1000;
 function connect() {
-  const key = storage("agentHubKey");
+  const key = storage("agentRoomKey");
   if (!key) { $("login").classList.add("show"); return; }
   const proto = location.protocol === "https:" ? "wss" : "ws";
   ws = new WebSocket(`${proto}://${location.host}/ws/client`);
@@ -346,7 +346,7 @@ function connect() {
     const d = JSON.parse(ev.data);
     switch (d.type) {
       case "auth_failed":
-        storage("agentHubKey", null); ws.onclose = null; ws.close();
+        storage("agentRoomKey", null); ws.onclose = null; ws.close();
         $("loginErr").textContent = "密钥不对，请重新输入"; $("login").classList.add("show"); break;
       case "snapshot":
         retry = 1000; $("conn").textContent = "已连接"; $("conn").className = "small";
@@ -377,7 +377,7 @@ function connect() {
 }
 $("loginForm").onsubmit = e => {
   e.preventDefault();
-  storage("agentHubKey", $("keyInput").value.trim());
+  storage("agentRoomKey", $("keyInput").value.trim());
   $("loginErr").textContent = ""; $("login").classList.remove("show");
   connect();
 };

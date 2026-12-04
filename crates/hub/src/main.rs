@@ -1,4 +1,4 @@
-//! agent-hub: the room. Serves the web client, accepts node connections and
+//! agent-room: the room. Serves the web client, accepts node connections and
 //! routes the owner's messages. It never runs agents or code itself.
 
 mod route;
@@ -32,11 +32,11 @@ struct Args {
 }
 
 fn parse_args() -> anyhow::Result<Args> {
-    let mut listen: SocketAddr = std::env::var("AGENT_HUB_LISTEN")
+    let mut listen: SocketAddr = std::env::var("AGENT_ROOM_LISTEN")
         .unwrap_or_else(|_| "0.0.0.0:8080".into())
         .parse()?;
-    let mut data = PathBuf::from(std::env::var("AGENT_HUB_DATA").unwrap_or_else(|_| "data".into()));
-    let mut key = std::env::var("AGENT_HUB_KEY")
+    let mut data = PathBuf::from(std::env::var("AGENT_ROOM_DATA").unwrap_or_else(|_| "data".into()));
+    let mut key = std::env::var("AGENT_ROOM_KEY")
         .ok()
         .filter(|k| !k.is_empty());
     let mut it = std::env::args().skip(1);
@@ -57,8 +57,8 @@ fn parse_args() -> anyhow::Result<Args> {
             "--key" => key = it.next(),
             "-h" | "--help" => {
                 println!(
-                    "agent-hub [--listen 0.0.0.0:8080] [--data ./data] [--key KEY]\n\
-                     Env: AGENT_HUB_LISTEN, AGENT_HUB_DATA, AGENT_HUB_KEY.\n\
+                    "agent-room [--listen 0.0.0.0:8080] [--data ./data] [--key KEY]\n\
+                     Env: AGENT_ROOM_LISTEN, AGENT_ROOM_DATA, AGENT_ROOM_KEY.\n\
                      Without a key, one is generated and kept in <data>/key.txt."
                 );
                 std::process::exit(0);
@@ -128,7 +128,7 @@ async fn main() -> anyhow::Result<()> {
         .with_state(hub.clone());
 
     let listener = tokio::net::TcpListener::bind(args.listen).await?;
-    info!("agent-hub listening on http://{}", args.listen);
+    info!("agent-room listening on http://{}", args.listen);
     info!("data directory: {}", args.data.display());
     info!("access key (web login and node config): {}", hub.key);
     axum::serve(listener, app)

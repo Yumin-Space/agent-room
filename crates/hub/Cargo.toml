@@ -1,12 +1,12 @@
 [package]
-name = "agent-hub"
+name = "agent-room"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Self-hosted group chat that dispatches owner-started rounds to agents on your own machines"
 
 [[bin]]
-name = "agent-hub"
+name = "agent-room"
 path = "src/main.rs"
 
 [dependencies]

@@ -1,4 +1,4 @@
-//! agent-hub-node: one per machine. Keeps an outbound connection to the hub
+//! agent-room-node: one per machine. Keeps an outbound connection to the hub
 //! and, only when the owner names one of its agents, starts that agent's
 //! official CLI once. While waiting it runs no model and spends no quota.
 
@@ -46,14 +46,14 @@ fn config_path() -> PathBuf {
             }
             "-h" | "--help" => {
                 println!(
-                    "agent-hub-node [--config node.toml]\nSee node.example.toml for the format."
+                    "agent-room-node [--config node.toml]\nSee node.example.toml for the format."
                 );
                 std::process::exit(0);
             }
             _ => {}
         }
     }
-    std::env::var("AGENT_HUB_NODE_CONFIG")
+    std::env::var("AGENT_ROOM_NODE_CONFIG")
         .map(PathBuf::from)
         .unwrap_or_else(|_| "node.toml".into())
 }

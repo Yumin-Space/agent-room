@@ -1,4 +1,4 @@
-# xroom
+# agent-room
 
 自托管的“群聊”：你当群主，在一个网页里用名字点名，指挥自己各台电脑上的 AI 编程智能体干活。
 
@@ -13,12 +13,12 @@
 ## 组成
 
 ```
-手机 / 电脑浏览器 ──局域网──▶ agent-hub（群聊中心，不执行任何代码）
+手机 / 电脑浏览器 ──局域网──▶ agent-room（群聊中心，不执行任何代码）
                                 ▲  小程序主动连上来，不开端口
                  ┌──────────────┼──────────────┐
-          agent-hub-node   agent-hub-node   agent-hub-node
-          （Windows）       （Mac）           （Linux 服务器）
-               │                 │                 │
+         agent-room-node  agent-room-node  agent-room-node
+            （Windows）       （Mac）       （Linux 服务器）
+                 │              │              │
           本机官方 CLI（claude / codex），用你自己的账号登录
 ```
 
@@ -39,7 +39,7 @@ cargo build --release
 **1. 启动 Hub**（在家用服务器或任意一台电脑上）：
 
 ```powershell
-./target/release/agent-hub --listen 0.0.0.0:8080 --data ./data
+./target/release/agent-room --listen 0.0.0.0:8080 --data ./data
 ```
 
 启动日志里会显示访问密钥，也保存在 `data/key.txt`。
@@ -47,7 +47,7 @@ cargo build --release
 **2. 启动小程序**：把 `node.example.toml` 复制成 `node.toml`，填上 Hub 地址和密钥。示例配置里有一个“模拟”成员，不调用任何模型。
 
 ```powershell
-./target/release/agent-hub-node --config node.toml
+./target/release/agent-room-node --config node.toml
 ```
 
 **3. 打开网页**：浏览器访问 `http://Hub的IP:8080`，输入密钥，然后发一句“模拟，你好”。

@@ -670,7 +670,7 @@ mod tests {
     use protocol::Usage;
 
     fn tmp_dir(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("agent-hub-test-{tag}-{}", now_ms()));
+        let d = std::env::temp_dir().join(format!("agent-room-test-{tag}-{}", now_ms()));
         let _ = std::fs::remove_dir_all(&d);
         d
     }

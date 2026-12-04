@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "agent-hub"
+name = "agent-room"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "agent-hub-node"
+name = "agent-room-node"
 version = "0.1.0"
 dependencies = [
  "anyhow",
