@@ -1,0 +1,8 @@
+/target
+/data
+node.toml
+*.log
+
+# local-only material
+/research
+/.claude

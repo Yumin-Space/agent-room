@@ -1,0 +1,36 @@
+# agent-hub-node configuration. Copy to node.toml and edit.
+# Limits set here (agents, folders, permission mode) cannot be widened by the hub.
+
+# Hub address on your LAN
+hub = "ws://192.168.1.10:8080/ws/node"
+# Access key printed by the hub on start (also in <hub data>/key.txt)
+key = "paste-the-hub-key-here"
+# This machine's name in the room
+node = "家用服务器"
+
+# A simulated agent: try the whole flow without spending any quota.
+[[agent]]
+name = "模拟"
+aliases = ["魔力", "模拟器"]
+kind = "echo"
+
+# Claude Code, logged in on this machine with your own account (run `claude` once).
+# [[agent]]
+# name = "小克"
+# aliases = ["小可", "小课", "小刻"]   # common speech-to-text mishearings
+# kind = "claude"
+# command = "claude"                   # or a full path to claude / claude.exe
+# workdir = "/home/me/projects"
+# permission_mode = "default"          # default | acceptEdits | plan  (bypassPermissions is refused)
+# extra_args = ["--allowedTools", "Read,Grep,Glob"]
+# timeout_secs = 900
+# resume = true                        # continue the previous conversation; say "新话题" to start over
+
+# Codex CLI, logged in on this machine with your own account (run `codex` once).
+# [[agent]]
+# name = "小科"
+# aliases = ["小柯", "小棵"]
+# kind = "codex"
+# command = "codex"
+# workdir = "/home/me/projects"
+# extra_args = ["--skip-git-repo-check"]   # read-only sandbox is the codex default

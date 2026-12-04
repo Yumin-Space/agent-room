@@ -1,0 +1,22 @@
+[package]
+name = "agent-hub-node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Runs on each machine: wakes the locally installed official agent CLI when the owner names it"
+
+[[bin]]
+name = "agent-hub-node"
+path = "src/main.rs"
+
+[dependencies]
+protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "handshake"] }
+toml = { version = "1.2.3", default-features = false, features = ["parse", "serde", "std"] }
